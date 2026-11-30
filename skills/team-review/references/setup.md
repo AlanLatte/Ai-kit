@@ -4,13 +4,13 @@ Run only for an explicit setup request. Resolve the selected OMP machine, profil
 
 | OMP agent | Local `modelRoles` key | Starting choice |
 |---|---|---|
-| `review-critic` | `review_critic` | strong, use current `slow` selection if eligible |
-| `review-programmer` | `review_programmer` | capable, use current `task` selection if eligible |
-| `review-architect` | `review_architect` | strong |
-| `review-theorist` | `review_theorist` | strong |
-| `review-security` | `review_security` | strong |
+| `review-critic` | `review_critic` | strongest suitable reasoning model for contested conclusions |
+| `review-programmer` | `review_programmer` | lightweight review-capable model; use a general-purpose model if needed |
+| `review-architect` | `review_architect` | general-purpose or strongest suitable model for cross-component contracts |
+| `review-theorist` | `review_theorist` | strongest suitable reasoning model for invariants and concurrency |
+| `review-security` | `review_security` | strongest suitable reasoning model for trust boundaries |
 
-1. Discover enabled and available models on the actual machine where the reviewers will run. Propose the five concrete selectors side by side; use existing owner-approved selections where applicable. For a material choice use one `ask` for accepting the proposal or keeping settings unchanged. Never hardcode provider IDs in the kit; one model may serve several separate roles. Keep existing review aliases unless the user requests changing those exact assignments.
+1. Start from the live OMP session's enabled and available set. Compare native catalog capabilities and supported effort against the workload in the table. Use the provider's release/model documentation where the catalog cannot establish lineage, stable status or recommended replacement. Prefer the latest stable suitable generation **within the chosen capability tier**, not the highest version string or a newer model in a weaker tier. Consider current `slow` and `task` mappings as baselines, not pins for new review aliases. If evidence is missing, keep the known-capable selection and say what is unverified. For a material choice use one `ask` to confirm the five concrete selectors or keep settings unchanged. Never hardcode a provider, family or model ID in the kit; one model may serve several separate roles. Preserve existing review aliases unless the user explicitly requests refreshing or changing them. Recheck availability on explicit setup/refresh, not by silently changing models on every review.
 2. Use `omp config path` to resolve the selected user agent directory, or an explicitly selected project `.omp` scope. Install the five templates from [agents](../agents/) into that scope's `agents/` directory. Check effective shadowing and `task.disabledAgents`, `task.agentModelOverrides`, and agent-specific prewalk/advisor settings. Do not overwrite an existing conflicting definition or change unrelated state. Back up affected local config privately and merge only the five approved keys into the effective `modelRoles` record using native writes and the storage rules in the toolchain reference. Preserve `DEFAULT`, `PLAN`, `SLOW`, and `TASK`.
 3. Read the effective role map and overrides back and verify all five named agents in the native Agent Hub in a fresh session at the actual root. Check that the reviewed scope can resolve a real source symbol in LSP; a binary found on PATH is not LSP proof. Do not make an inference call during setup. In actual review report native serving model/fallback when available; unexpected fallback stops additional dispatch until resolved. Missing metadata is unverified routing, not evidence of a model or cost.
 
