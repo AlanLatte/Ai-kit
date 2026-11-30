@@ -14,6 +14,7 @@ Read only the relevant procedure:
 | Commit local changes | [Commit](references/commit.md) |
 | Push or prepare a PR/MR | [Change request](references/change-request.md) |
 | Independently review a diff or PR/MR | [Review](references/review.md) |
+| Five-role quorum review with a live tuicr debate | [Team review](../team-review/SKILL.md) |
 | Integrate divergent branches or execute an authorized merge | [Integration](references/integration.md) |
 | Prepare a release, tag, promotion or deploy | Load the project release procedure. Use this skill only for the Git steps it assigns. |
 

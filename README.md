@@ -125,6 +125,12 @@ Bearer-аутентификация удаленного Hindsight требуе�
 
 Передача содержит owning Backlog task/root, AC, план, артефакт, границы и владельца проверки. Backlog - единственный индекс требований, плана, прогресса и evidence; его docs - продуктовые/task artifacts. Hindsight хранит разрешенные durable knowledge/preferences/lessons без копии task lifecycle, Ripwire - текущий код. Явно назначенное review нельзя молча отменить; tiny-change fast path требует согласованного решения.
 
+### Командное ревью
+
+`/skill:team-review` запускает пять независимых ролей OMP. В отдельной панели tuicr видны находки, возражения, доказательства и вердикты. Итог - локальный план исправлений или чистый черновик для GitHub/GitLab; внутренние дебаты не отправляются. Backlog хранит статус назначенной задачи и ссылку на приватные артефакты.
+
+Первый запуск: `/skill:team-review Настрой пять ролей для этого профиля OMP`. [Настройка](skills/team-review/references/setup.md) сохраняет отдельные model aliases и не меняет существующие назначения. Затем: `/skill:team-review Проверь текущий diff и покажи обсуждение в tuicr`. Для доработки: `/skill:team-review Выполни план из указанного plan.md`.
+
 ### Локальные и удаленные bridges
 
 [Общая процедура](skills/toolchain/references/bridges.md) настраивает native browser relay, точный loopback OAuth callback-туннель, scoped SSH-agent socket и направления clipboard через платформенные OpenSSH/terminal возможности. `omp ssh` управляет native host configurations, а не превращает произвольный SSH/tssh launcher в готовый bridge. Рабочие wrappers остаются; приватные ключи не копируются, host trust, доступ к tabs и clipboard directions согласуются. OSC 52 copy, обычный paste и OSC 5522 image paste имеют разные ограничения; без image-paste capability используется явно разрешенная передача выбранного файла в private scratch, не фиктивный remote clipboard.
