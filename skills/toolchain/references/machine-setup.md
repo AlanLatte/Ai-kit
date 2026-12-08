@@ -52,14 +52,14 @@ Show one editable path, prefilled with the detected development root. If several
 Show only these two choices:
 
 - **Реши все за меня (рекомендуется)**, selected by default. Disclose missing recommended tools and official dependencies, integrations, direnv shell hook, selected LSP servers, native OMP UI, five-minute ask auto-submit, plugin update notifications and model-role setup, and necessary local services. Preserve settings/data/keys and the user's ordinary-chat default; conflicting role/bar assignments need resolution. Discover requested bridge directions, but forwarding, browser tabs, clipboard access and private authentication require their explicit trust/authorization decision. Project `.envrc` is created only during explicit project setup, not across every checkout.
-- **Хочу выбрать сам**. Show one component list with recommended items checked and tmux unchecked. Do not follow it with another MCP, profile, service-mode or dependency questionnaire. Include the same free-form language input in that component form when the mode form did not already collect it.
+- **Хочу выбрать сам**. Show one component list with recommended items checked and Agentation and tmux unchecked. Do not follow it with another MCP, profile, service-mode or dependency questionnaire. Include the same free-form language input in that component form when the mode form did not already collect it.
 
 The native mode form can use this shape:
 
 ```html
 <form>
 <p>Агент установит недостающее, подключит интеграции, direnv и выбранные LSP, настроит native OMP UI, автоотправку ask через пять минут, уведомления об обновлениях plugins и модельные роли и запустит необходимые локальные сервисы. Данные, ключи и обычная default-модель сохраняются; конфликты настроек согласуются. Для bridges сначала определяются направления и доверие; forwarding, tabs, clipboard и приватная аутентификация требуют отдельного разрешения. .envrc создается только при настройке выбранного проекта.</p>
-<p>tmux не входит в рекомендуемый набор. Его можно включить при ручном выборе или запросить отдельно.</p>
+<p>Agentation и tmux не входят в рекомендуемый набор. Их можно включить при ручном выборе или запросить отдельно. Agentation подключается только к выбранному React-проекту.</p>
 <p>Archify устанавливается как скилл только в текущий клиент, в пользовательскую область текущего профиля. Он запускается только по запросу.</p>
 <fieldset>
 <legend>Как настроить окружение?</legend>
@@ -70,7 +70,7 @@ The native mode form can use this shape:
 </form>
 ```
 
-In custom mode generate one native multi-select from the following table. Only tmux starts unchecked. Empty custom selection means no mutation, not fallback to the recommended set. If forms are unavailable, ask the same questions in text and wait for answers; do not simulate consent.
+In custom mode generate one native multi-select from the following table. Agentation and tmux start unchecked. Empty custom selection means no mutation, not fallback to the recommended set. If forms are unavailable, ask the same questions in text and wait for answers; do not simulate consent.
 
 | ID | Component and included setup |
 |---|---|
@@ -79,6 +79,7 @@ In custom mode generate one native multi-select from the following table. Only t
 | backlog | Backlog.md and its MCP connector; reuse an existing owning tracker, [Backlog setup](backlog.md) |
 | whiteboard | Whiteboard and its MCP connector; [Whiteboard setup](whiteboard.md) |
 | archify | [Archify](archify.md) for interactive diagrams and explainers; install only for the approved client and scope, invoke on demand |
+| agentation | [Agentation](agentation.md) for visual feedback in one selected React project; local MCP sync only on request |
 | git-workspace | Git, ghq, GCM and existing-key signing; reuse `skill://project-setup` |
 | tuicr | Terminal code review; [official installation methods](https://github.com/agavra/tuicr#install); verify `tuicr --version` |
 | direnv | Per-project environments and an active shell hook; [direnv setup](direnv.md) |
@@ -87,7 +88,7 @@ In custom mode generate one native multi-select from the following table. Only t
 | python3, uv, docker, pre-commit, node, ripwire, jq, shellcheck, tre | One entry per common tool |
 | tmux | Optional, unchecked: [native installation and per-user configuration](tmux.md); register workspaces only through explicit project setup |
 
-Recommended mode selects every entry except tmux. Git is included through `git-workspace`, not a duplicate checkbox. MCP is included with Backlog and Whiteboard, not a separate choice; Hindsight uses OMP's native backend. Additional MCP servers are configured only when explicitly requested. LSP is native, not MCP: install the servers for the user's language answer yourself. Normalize language aliases and duplicates as data, never shell input. Use `go, python` only when the field was not supplied; an explicitly empty field selects no languages. If `lsp` is deselected, ignore the language field and install no language-specific dependencies.
+Recommended mode selects every entry except Agentation and tmux. Git is included through `git-workspace`, not a duplicate checkbox. MCP is included with Backlog and Whiteboard, not a separate choice; Hindsight uses OMP's native backend. Additional MCP servers are configured only when explicitly requested. LSP is native, not MCP: install the servers for the user's language answer yourself. Normalize language aliases and duplicates as data, never shell input. Use `go, python` only when the field was not supplied; an explicitly empty field selects no languages. If `lsp` is deselected, ignore the language field and install no language-specific dependencies.
 
 When Archify is selected, disclose the current client, the effective user scope, and explicit invocation before applying the plan. Reuse an explicit target or narrower scope already supplied. Do not install into another agent as a workaround.
 
